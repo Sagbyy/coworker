@@ -1,5 +1,6 @@
 package fr.esgi.coworkers.member.application.services;
 
+import fr.esgi.coworkers.common.exception.ResourceNotFoundException;
 import fr.esgi.coworkers.member.application.gateways.MemberRepository;
 import fr.esgi.coworkers.member.application.usecases.GetMember;
 import fr.esgi.coworkers.member.domain.Member;
@@ -18,6 +19,6 @@ class GetMemberHandler implements GetMember {
     @Transactional(readOnly = true)
     public Member handle(Long id) {
         return memberRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Membre introuvable avec l'id : " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Membre introuvable avec l'id : " + id));
     }
 }

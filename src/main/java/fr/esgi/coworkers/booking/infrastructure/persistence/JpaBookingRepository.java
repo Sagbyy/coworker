@@ -5,9 +5,11 @@ import fr.esgi.coworkers.booking.domain.Booking;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
+import java.util.List;
+import java.util.Optional;
 
 @Component
-public class JpaBookingRepository implements BookingRepository {
+class JpaBookingRepository implements BookingRepository {
     private final SpringJpaBookingRepository jpaRepository;
 
     JpaBookingRepository(SpringJpaBookingRepository jpaRepository) {
@@ -17,6 +19,21 @@ public class JpaBookingRepository implements BookingRepository {
     @Override
     public Booking save(Booking booking) {
         return jpaRepository.save(booking);
+    }
+
+    @Override
+    public Optional<Booking> findById(Long id) {
+        return jpaRepository.findById(id);
+    }
+
+    @Override
+    public List<Booking> findAllFiltered(Long roomId, Instant from, Instant to) {
+        return jpaRepository.findAllFiltered(roomId, from, to);
+    }
+
+    @Override
+    public void deleteById(Long id) {
+        jpaRepository.deleteById(id);
     }
 
     @Override

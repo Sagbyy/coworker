@@ -1,5 +1,6 @@
 package fr.esgi.coworkers.room.application.services;
 
+import fr.esgi.coworkers.common.exception.ResourceNotFoundException;
 import fr.esgi.coworkers.room.application.gateways.RoomRepository;
 import fr.esgi.coworkers.room.application.usecases.GetRoom;
 import fr.esgi.coworkers.room.domain.Room;
@@ -18,6 +19,6 @@ class GetRoomHandler implements GetRoom {
     @Transactional(readOnly = true)
     public Room handle(Long id) {
         return roomRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Salle introuvable avec l'id : " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Salle introuvable avec l'id : " + id));
     }
 }

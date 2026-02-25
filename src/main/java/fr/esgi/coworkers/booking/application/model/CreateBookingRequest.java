@@ -4,7 +4,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
-import java.time.Instant;
+import java.time.LocalDateTime;
 
 public record CreateBookingRequest(
         @NotNull(message = "{booking.room.notnull}")
@@ -14,10 +14,10 @@ public record CreateBookingRequest(
         Long memberId,
 
         @NotNull(message = "{booking.startat.notnull}")
-        Instant startAt,
+        LocalDateTime startAt,
 
         @NotNull(message = "{booking.endat.notnull}")
-        Instant endAt,
+        LocalDateTime endAt,
 
         @NotBlank(message = "{booking.title.notblank}")
         @Size(min = 3, max = 120, message = "{booking.title.size}")

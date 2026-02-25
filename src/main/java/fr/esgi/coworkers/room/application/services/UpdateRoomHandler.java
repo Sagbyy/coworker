@@ -1,5 +1,6 @@
 package fr.esgi.coworkers.room.application.services;
 
+import fr.esgi.coworkers.common.exception.ResourceNotFoundException;
 import fr.esgi.coworkers.room.application.gateways.RoomRepository;
 import fr.esgi.coworkers.room.application.model.UpdateRoomRequest;
 import fr.esgi.coworkers.room.application.usecases.UpdateRoom;
@@ -19,7 +20,7 @@ class UpdateRoomHandler implements UpdateRoom {
     @Transactional
     public Room handle(Long id, UpdateRoomRequest request) {
         var room = roomRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Salle introuvable avec l'id : " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Salle introuvable avec l'id : " + id));
 
         room.update(request.name(), request.capacity(), request.hasProjector());
         return roomRepository.save(room);

@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.time.Instant;
+import java.util.List;
 
 @Repository
 interface SpringJpaBookingRepository extends JpaRepository<@NonNull Booking, @NonNull Long> {
@@ -20,4 +21,13 @@ interface SpringJpaBookingRepository extends JpaRepository<@NonNull Booking, @No
     boolean existsByMemberIdAndStartAtAfter(Long memberId, Instant instant);
 
     boolean existsByRoomIdAndStartAtAfter(Long roomId, Instant instant);
+
+    @Query("""
+            SELECT b FROM Booking b
+            WHERE (:roomId IS NULL OR b.room.id = :roomId)
+            AND (:from IS NULL OR b.startAt >= :from)
+            AND (:to IS NULL OR b.startAt < :to)
+            ORDER BY b.startAt
+            """)
+    List<Booking> findAllFiltered(Long roomId, Instant from, Instant to);
 }
