@@ -33,4 +33,9 @@ public class JpaBookingRepository implements BookingRepository {
     public boolean existsByMemberIdAndStartAtAfter(Long memberId, Instant instant) {
         return jpaRepository.existsByMemberIdAndStartAtAfter(memberId, instant);
     }
+
+    @Override
+    public boolean existsByRoomIdAndStartAtAfter(Long roomId, Instant instant) {
+        return jpaRepository.existsByRoomIdAndStartAtAfter(roomId, instant);
+    }
 }

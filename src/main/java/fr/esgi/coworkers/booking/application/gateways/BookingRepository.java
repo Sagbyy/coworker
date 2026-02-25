@@ -9,4 +9,5 @@ public interface BookingRepository {
     boolean existsOverlappingBooking(Long roomId, Instant startAt, Instant endAt);
     long countByMemberAndDay(Long memberId, Instant dayStart, Instant dayEnd);
     boolean existsByMemberIdAndStartAtAfter(Long memberId, Instant instant);
+    boolean existsByRoomIdAndStartAtAfter(Long roomId, Instant instant);
 }

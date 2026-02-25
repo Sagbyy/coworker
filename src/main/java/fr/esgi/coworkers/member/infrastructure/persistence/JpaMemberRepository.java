@@ -16,8 +16,8 @@ class JpaMemberRepository implements MemberRepository {
     }
 
     @Override
-    public void save(Member member) {
-        jpaRepository.save(member);
+    public Member save(Member member) {
+        return jpaRepository.save(member);
     }
 
     @Override

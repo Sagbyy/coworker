@@ -7,7 +7,7 @@ import fr.esgi.coworkers.booking.application.gateways.BookingRepository;
 import fr.esgi.coworkers.member.domain.Member;
 import fr.esgi.coworkers.member.application.gateways.MemberRepository;
 import fr.esgi.coworkers.room.domain.Room;
-import fr.esgi.coworkers.room.infrastructure.RoomRepository;
+import fr.esgi.coworkers.room.application.gateways.RoomRepository;
 import org.springframework.stereotype.Service;
 
 @Service

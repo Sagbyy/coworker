@@ -18,4 +18,6 @@ interface SpringJpaBookingRepository extends JpaRepository<@NonNull Booking, @No
     long countByMemberAndDay(Long memberId, Instant dayStart, Instant dayEnd);
 
     boolean existsByMemberIdAndStartAtAfter(Long memberId, Instant instant);
+
+    boolean existsByRoomIdAndStartAtAfter(Long roomId, Instant instant);
 }

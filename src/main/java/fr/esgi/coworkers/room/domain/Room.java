@@ -58,4 +58,10 @@ public class Room {
     public Boolean getHasProjector() {
         return hasProjector;
     }
+
+    public void update(String name, Integer capacity, Boolean hasProjector) {
+        this.name = name;
+        this.capacity = capacity;
+        this.hasProjector = hasProjector;
+    }
 }
