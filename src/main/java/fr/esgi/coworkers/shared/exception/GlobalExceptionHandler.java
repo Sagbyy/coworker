@@ -1,4 +1,4 @@
-package fr.esgi.coworkers.common.exception;
+package fr.esgi.coworkers.shared.exception;
 
 import fr.esgi.coworkers.booking.domain.BookingValidationException;
 import org.springframework.http.HttpStatus;

@@ -5,7 +5,7 @@ import fr.esgi.coworkers.booking.application.model.CreateBookingRequest;
 import fr.esgi.coworkers.booking.application.usecases.CreateBooking;
 import fr.esgi.coworkers.booking.domain.Booking;
 import fr.esgi.coworkers.booking.domain.BookingValidator;
-import fr.esgi.coworkers.common.exception.ResourceNotFoundException;
+import fr.esgi.coworkers.shared.exception.ResourceNotFoundException;
 import fr.esgi.coworkers.member.application.gateways.MemberRepository;
 import fr.esgi.coworkers.room.application.gateways.RoomRepository;
 import org.springframework.stereotype.Service;

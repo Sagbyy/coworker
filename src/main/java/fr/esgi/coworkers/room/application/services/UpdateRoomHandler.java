@@ -1,6 +1,6 @@
 package fr.esgi.coworkers.room.application.services;
 
-import fr.esgi.coworkers.common.exception.ResourceNotFoundException;
+import fr.esgi.coworkers.shared.exception.ResourceNotFoundException;
 import fr.esgi.coworkers.room.application.gateways.RoomRepository;
 import fr.esgi.coworkers.room.application.model.UpdateRoomRequest;
 import fr.esgi.coworkers.room.application.usecases.UpdateRoom;

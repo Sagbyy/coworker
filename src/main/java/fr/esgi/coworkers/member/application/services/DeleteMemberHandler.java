@@ -1,8 +1,8 @@
 package fr.esgi.coworkers.member.application.services;
 
 import fr.esgi.coworkers.booking.application.gateways.BookingRepository;
-import fr.esgi.coworkers.common.exception.ConflictException;
-import fr.esgi.coworkers.common.exception.ResourceNotFoundException;
+import fr.esgi.coworkers.shared.exception.ConflictException;
+import fr.esgi.coworkers.shared.exception.ResourceNotFoundException;
 import fr.esgi.coworkers.member.application.gateways.MemberRepository;
 import fr.esgi.coworkers.member.application.usecases.DeleteMember;
 import org.springframework.stereotype.Service;

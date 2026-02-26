@@ -3,7 +3,7 @@ package fr.esgi.coworkers.booking.application.services;
 import fr.esgi.coworkers.booking.application.gateways.BookingRepository;
 import fr.esgi.coworkers.booking.application.usecases.GetBooking;
 import fr.esgi.coworkers.booking.domain.Booking;
-import fr.esgi.coworkers.common.exception.ResourceNotFoundException;
+import fr.esgi.coworkers.shared.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

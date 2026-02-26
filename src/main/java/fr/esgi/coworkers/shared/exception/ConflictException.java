@@ -1,4 +1,4 @@
-package fr.esgi.coworkers.common.exception;
+package fr.esgi.coworkers.shared.exception;
 
 public class ConflictException extends RuntimeException {
     public ConflictException(String message) {
